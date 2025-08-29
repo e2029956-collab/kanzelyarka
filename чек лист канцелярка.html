@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Чек-лист «Собрался в 5 класс»</title>
+<style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f4f8fb;margin:0;padding:20px;color:#333}
+    h1{text-align:center;color:#2c7adb;margin-bottom:25px}
+    .checklist{max-width:600px;margin:0 auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);padding:25px}
+    .group{margin-bottom:30px}
+    .group h2{margin:0 0 10px;font-size:20px;border-bottom:2px solid #2c7adb;padding-bottom:4px;color:#2c7adb}
+    label{display:flex;align-items:center;padding:8px 0;font-size:16px;cursor:pointer}
+    label:hover{background:#f0f7ff;border-radius:4px;padding-left:6px}
+    input[type=checkbox]{width:20px;height:20px;margin-right:12px;cursor:pointer}
+    .done{text-decoration:line-through;color:#888}
+    #progress{margin-top:20px;font-weight:bold;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="checklist">
+    <h1>Чек-лист «Собрался в 5 класс»</h1>
+
+    <!-- Тетради -->
+    <div class="group">
+        <h2>Тетради 18 листов</h2>
+        <label><input type="checkbox"> Русский язык (рабочая №1)</label>
+        <label><input type="checkbox"> Русский язык (рабочая №2)</label>
+        <label><input type="checkbox"> Русский язык – контрольные</label>
+        <label><input type="checkbox"> Русский язык – творческие</label>
+        <label><input type="checkbox"> Литература – сочинения</label>
+        <label><input type="checkbox"> Математика – контрольные</label>
+        <label><input type="checkbox"> Английский – контрольные</label>
+        <label><input type="checkbox"> ИЗО – записи</label>
+    </div>
+
+    <div class="group">
+        <h2>Тетради 24 листа</h2>
+        <label><input type="checkbox"> Математика (рабочая №1)</label>
+        <label><input type="checkbox"> Математика (рабочая №2)</label>
+        <label><input type="checkbox"> ОБЖ</label>
+        <label><input type="checkbox"> ОДНКНР</label>
+    </div>
+
+    <div class="group">
+        <h2>Тетради 48 листов</h2>
+        <label><input type="checkbox"> Русский язык – теория</label>
+        <label><input type="checkbox"> Литература – основная</label>
+        <label><input type="checkbox"> Математика – конспекты</label>
+        <label><input type="checkbox"> Английский язык – основная</label>
+        <label><input type="checkbox"> История</label>
+        <label><input type="checkbox"> География</label>
+        <label><input type="checkbox"> Биология</label>
+        <label><input type="checkbox"> Китайский язык (если есть)</label>
+        <label><input type="checkbox"> Немецкий язык (если есть)</label>
+    </div>
+
+    <!-- Альбом -->
+    <div class="group">
+        <h2>ИЗО</h2>
+        <label><input type="checkbox"> Альбом для рисования А4 (подписан)</label>
+    </div>
+
+    <!-- Канцелярия -->
+    <div class="group">
+        <h2>Канцелярия (носить каждый день)</h2>
+        <label><input type="checkbox"> Ручка синяя</label>
+        <label><input type="checkbox"> Ручка зелёная</label>
+        <label><input type="checkbox"> Карандаш простой</label>
+        <label><input type="checkbox"> Ластик</label>
+        <label><input type="checkbox"> Линейка 15–20 см</label>
+        <label><input type="checkbox"> Транспортир</label>
+        <label><input type="checkbox"> Чертёжный треугольник (желательно)</label>
+    </div>
+
+    <!-- ИЗО-комплект -->
+    <div class="group">
+        <h2>ИЗО (дома/по звонку)</h2>
+        <label><input type="checkbox"> Гуашь (набор)</label>
+        <label><input type="checkbox"> Кисти плоские № 1, 5, 8</label>
+        <label><input type="checkbox"> Кисти круглые № 1, 5, 8</label>
+        <label><input type="checkbox"> Карандаши простые (запас 3 шт)</label>
+        <label><input type="checkbox"> Ластики (запас 3 шт)</label>
+        <label><input type="checkbox"> Фломастеры 6–12 цветов</label>
+        <label><input type="checkbox"> Цветные карандаши 12 цветов</label>
+        <label><input type="checkbox"> Клей-карандаш</label>
+        <label><input type="checkbox"> Ножницы</label>
+        <label><input type="checkbox"> Точилка</label>
+    </div>
+
+    <!-- Прогресс -->
+    <div id="progress">Готово: 0 / 0</div>
+</div>
+
+<script>
+const checks = document.querySelectorAll('input[type=checkbox]');
+const progress = document.getElementById('progress');
+
+function updateProgress(){
+    const done = [...checks].filter(c=>c.checked).length;
+    progress.textContent = `Готово: ${done} / ${checks.length}`;
+}
+
+checks.forEach(ch=>{
+    ch.addEventListener('change', e=>{
+        e.target.parentNode.classList.toggle('done', e.target.checked);
+        updateProgress();
+    });
+});
+
+updateProgress();
+</script>
+
+</body>
+</html>
